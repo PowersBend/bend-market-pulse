@@ -265,7 +265,7 @@ h1{{font-size:clamp(1.55rem,3.2vw,2.15rem);letter-spacing:.04em;font-weight:800;
 .broker-name{{font-size:clamp(.98rem,1.8vw,1.15rem);font-weight:700;color:#FFF;letter-spacing:.01em}}
 .broker-firm{{font-size:clamp(.84rem,1.3vw,.92rem);color:#E5ECE8;font-weight:500;margin-top:1px}}
 .broker-email{{display:inline-flex;align-items:center;gap:5px;margin-top:3px;color:#F3C4A5;text-decoration:none;font-size:clamp(.82rem,1.2vw,.88rem);font-weight:600}}
-.bachelor-art{{position:absolute;right:0;bottom:-30%;width:min(940px,105%);height:132%;object-fit:cover;object-position:86% bottom;opacity:.56;pointer-events:none;z-index:1}}
+.bachelor-art{{position:absolute;right:0;bottom:0;height:100%;width:auto;max-width:none;pointer-events:none;z-index:1;opacity:.68}}
 main{{max-width:1120px;margin:20px auto;padding:0 16px;display:grid;gap:16px}}
 .top-grid{{display:grid;grid-template-columns:1fr 1fr 2fr;gap:16px}}
 .card{{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;box-shadow:0 2px 6px rgba(0,0,0,.04);transition:background .2s,border-color .2s}}
@@ -301,7 +301,7 @@ footer{{max-width:1120px;margin:10px auto 32px;padding:0 16px;font-size:.78rem;c
   .broker-name{{font-size:.92rem}}
   .broker-firm{{font-size:.78rem}}
   .broker-email{{font-size:.78rem;margin-top:2px}}
-  .bachelor-art{{bottom:-26%;height:128%;object-position:66% bottom;opacity:.54}}
+  .bachelor-art{{height:92%;width:auto;right:-8px;bottom:0;opacity:.62}}
   main{{margin:14px auto;gap:12px}}
   .card{{padding:14px}}
 }}
