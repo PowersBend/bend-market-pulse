@@ -1,6 +1,10 @@
 name: Update market pulse
 
 on:
+  push:
+    paths:
+      - "flexmls_export.csv"
+      - "generate.py"
   schedule:
     - cron: "0 14 * * *"
   workflow_dispatch:
