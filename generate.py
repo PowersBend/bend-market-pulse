@@ -256,16 +256,16 @@ html.dark{{--bg:#111815;--card:#19231E;--text:#EDF2EF;--muted:#9CA8A2;--border:#
 *{{box-sizing:border-box;margin:0;padding:0}}
 body{{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;transition:background .2s,color .2s}}
 header{{position:relative;background:#1C342A;color:#FFF;border-bottom:4px solid var(--ochre);overflow:hidden}}
-.header-inner{{max-width:1120px;margin:0 auto;padding:44px 20px 44px;position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}}
-.theme-btn{{position:absolute;top:12px;right:20px;z-index:3;background:rgba(17,24,21,.55);color:#EDF2EF;border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:4px 11px;font-size:.75rem;font-weight:600;cursor:pointer;backdrop-filter:blur(4px);display:inline-flex;align-items:center;gap:5px}}
+.header-inner{{max-width:1120px;margin:0 auto;padding:24px 20px 26px;position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:12px}}
+.theme-btn{{position:absolute;top:14px;right:20px;z-index:3;background:rgba(17,24,21,.55);color:#EDF2EF;border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:4px 11px;font-size:.75rem;font-weight:600;cursor:pointer;backdrop-filter:blur(4px);display:inline-flex;align-items:center;gap:5px}}
 .theme-btn:hover{{background:rgba(17,24,21,.8)}}
-h1{{font-size:clamp(1.5rem,3.2vw,2.1rem);letter-spacing:.04em;font-weight:800;line-height:1.15;color:#F0B289;text-shadow:0 1px 5px rgba(0,0,0,.55)}}
-.updated{{font-size:.85rem;color:#CBD5CF;margin-top:5px;text-shadow:0 1px 3px rgba(0,0,0,.45)}}
-.broker-block{{text-align:right;line-height:1.35;text-shadow:0 1px 4px rgba(0,0,0,.55)}}
-.broker-name{{font-size:clamp(.95rem,1.9vw,1.2rem);font-weight:700;color:#FFF;letter-spacing:.01em}}
-.broker-firm{{font-size:clamp(.82rem,1.3vw,.92rem);color:#E5ECE8;font-weight:500;margin-top:2px}}
-.broker-email{{display:inline-flex;align-items:center;gap:5px;margin-top:4px;color:#F3C4A5;text-decoration:none;font-size:clamp(.8rem,1.2vw,.88rem);font-weight:600}}
-.bachelor-art{{position:absolute;right:0;bottom:-30%;width:min(940px,105%);height:132%;object-fit:cover;object-position:86% bottom;opacity:.5;pointer-events:none;z-index:1}}
+h1{{font-size:clamp(1.55rem,3.2vw,2.15rem);letter-spacing:.04em;font-weight:800;line-height:1.15;color:#F0B289;text-shadow:0 1px 5px rgba(0,0,0,.55)}}
+.updated{{font-size:.85rem;color:#CBD5CF;margin-top:4px;text-shadow:0 1px 3px rgba(0,0,0,.45)}}
+.broker-block{{text-align:left;line-height:1.35;text-shadow:0 1px 4px rgba(0,0,0,.55)}}
+.broker-name{{font-size:clamp(.98rem,1.8vw,1.15rem);font-weight:700;color:#FFF;letter-spacing:.01em}}
+.broker-firm{{font-size:clamp(.84rem,1.3vw,.92rem);color:#E5ECE8;font-weight:500;margin-top:1px}}
+.broker-email{{display:inline-flex;align-items:center;gap:5px;margin-top:3px;color:#F3C4A5;text-decoration:none;font-size:clamp(.82rem,1.2vw,.88rem);font-weight:600}}
+.bachelor-art{{position:absolute;right:0;bottom:-30%;width:min(940px,105%);height:132%;object-fit:cover;object-position:86% bottom;opacity:.56;pointer-events:none;z-index:1}}
 main{{max-width:1120px;margin:20px auto;padding:0 16px;display:grid;gap:16px}}
 .top-grid{{display:grid;grid-template-columns:1fr 1fr 2fr;gap:16px}}
 .card{{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;box-shadow:0 2px 6px rgba(0,0,0,.04);transition:background .2s,border-color .2s}}
@@ -293,11 +293,11 @@ footer{{max-width:1120px;margin:10px auto 32px;padding:0 16px;font-size:.78rem;c
   .top-grid{{grid-template-columns:1fr 1fr;gap:12px}}
   .takeaways{{grid-column:1/-1}}
   .zip-grid{{grid-template-columns:1fr;gap:12px}}
-  .header-inner{{padding:38px 16px 36px;gap:8px;align-items:flex-start}}
+  .header-inner{{padding:34px 16px 36px;gap:8px}}
   .theme-btn{{top:10px;right:14px}}
   h1{{font-size:1.35rem;letter-spacing:.03em}}
   .updated{{font-size:.76rem;margin-top:2px}}
-  .broker-block{{text-align:left;line-height:1.28;margin-top:2px}}
+  .broker-block{{line-height:1.28}}
   .broker-name{{font-size:.92rem}}
   .broker-firm{{font-size:.78rem}}
   .broker-email{{font-size:.78rem;margin-top:2px}}
