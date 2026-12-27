@@ -1,4 +1,4 @@
-"""Bend Morning Market Pulse: builds index.html from FRED and Flexmls CSV."""
+"""Bend Market Pulse: builds index.html from FRED and Flexmls CSV."""
 import csv
 import html
 import io
@@ -251,14 +251,14 @@ def render(r30, r15, ref_date, data):
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bend Pulse">
 <meta name="theme-color" content="#1E3A2F">
-<title>Bend Morning Market Pulse | Scott Powers</title>
+<title>Bend Market Pulse | Scott Powers</title>
 <style>
 :root{{--bg:#F9F8F5;--card:#FFFFFF;--pine:#1E3A2F;--sage:#4B6F5E;--ochre:#C87A4B;--text:#1C2420;--muted:#5C6661;--border:#E5E2DC;--up:#1E7E48;--down:#B83A3A}}
 *{{box-sizing:border-box;margin:0;padding:0}}
 body{{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45}}
 header{{position:relative;background:#1C342A;color:#FFF;border-bottom:4px solid var(--ochre);overflow:hidden}}
 .header-inner{{max-width:1120px;margin:0 auto;padding:24px 20px 48px;position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px}}
-h1{{font-size:clamp(1.4rem,3vw,1.95rem);letter-spacing:.03em;font-weight:800;line-height:1.15;text-shadow:0 1px 4px rgba(0,0,0,.45)}}
+h1{{font-size:clamp(1.5rem,3.2vw,2.1rem);letter-spacing:.04em;font-weight:800;line-height:1.15;color:#F0B289;text-shadow:0 1px 5px rgba(0,0,0,.55)}}
 .updated{{font-size:.85rem;color:#CBD5CF;margin-top:5px;text-shadow:0 1px 3px rgba(0,0,0,.45)}}
 .broker-block{{text-align:right;line-height:1.35;text-shadow:0 1px 4px rgba(0,0,0,.55)}}
 .broker-name{{font-size:clamp(.95rem,1.9vw,1.2rem);font-weight:700;color:#FFF;letter-spacing:.01em}}
@@ -293,7 +293,7 @@ footer{{max-width:1120px;margin:10px auto 32px;padding:0 16px;font-size:.78rem;c
   .takeaways{{grid-column:1/-1}}
   .zip-grid{{grid-template-columns:1fr;gap:12px}}
   .header-inner{{padding:16px 16px 38px;gap:8px}}
-  h1{{font-size:1.22rem;letter-spacing:.02em}}
+  h1{{font-size:1.35rem;letter-spacing:.03em}}
   .updated{{font-size:.76rem;margin-top:2px}}
   .broker-block{{text-align:left;line-height:1.28}}
   .broker-name{{font-size:.92rem}}
@@ -309,7 +309,7 @@ footer{{max-width:1120px;margin:10px auto 32px;padding:0 16px;font-size:.78rem;c
 <header>
   <div class="header-inner">
     <div>
-      <h1>BEND MORNING MARKET PULSE</h1>
+      <h1>BEND MARKET PULSE</h1>
       <div class="updated">Last updated {html.escape(pacific_now())}</div>
     </div>
     <div class="broker-block">
