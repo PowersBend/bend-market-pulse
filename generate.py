@@ -261,9 +261,9 @@ header{{position:relative;background:#1C342A;color:#FFF;border-bottom:4px solid 
 h1{{font-size:clamp(1.5rem,3.2vw,2.1rem);letter-spacing:.04em;font-weight:800;line-height:1.15;color:#F0B289;text-shadow:0 1px 5px rgba(0,0,0,.55)}}
 .updated{{font-size:.85rem;color:#CBD5CF;margin-top:5px;text-shadow:0 1px 3px rgba(0,0,0,.45)}}
 .broker-block{{text-align:right;line-height:1.35;text-shadow:0 1px 4px rgba(0,0,0,.55)}}
-.broker-name{{font-size:clamp(.95rem,1.9vw,1.2rem);font-weight:700;color:#FFF;letter-spacing:.01em}}
-.broker-firm{{font-size:clamp(.82rem,1.3vw,.92rem);color:#E5ECE8;font-weight:500;margin-top:2px}}
-.broker-email{{display:inline-flex;align-items:center;gap:5px;margin-top:4px;color:#F3C4A5;text-decoration:none;font-size:clamp(.8rem,1.2vw,.88rem);font-weight:600}}
+.firm-logo{{height:34px;width:auto;display:block;margin-left:auto;margin-bottom:5px;mix-blend-mode:screen;filter:invert(1) contrast(1.4) brightness(1.1)}}
+.broker-name{{font-size:clamp(.95rem,1.8vw,1.15rem);font-weight:700;color:#FFF;letter-spacing:.01em}}
+.broker-email{{display:inline-flex;align-items:center;gap:5px;margin-top:3px;color:#F3C4A5;text-decoration:none;font-size:clamp(.8rem,1.2vw,.88rem);font-weight:600}}
 .bachelor-art{{position:absolute;right:0;bottom:0;width:min(880px,100%);height:100%;object-fit:cover;object-position:right bottom;opacity:.48;pointer-events:none;z-index:1}}
 main{{max-width:1120px;margin:20px auto;padding:0 16px;display:grid;gap:16px}}
 .top-grid{{display:grid;grid-template-columns:1fr 1fr 2fr;gap:16px}}
@@ -296,8 +296,8 @@ footer{{max-width:1120px;margin:10px auto 32px;padding:0 16px;font-size:.78rem;c
   h1{{font-size:1.35rem;letter-spacing:.03em}}
   .updated{{font-size:.76rem;margin-top:2px}}
   .broker-block{{text-align:left;line-height:1.28}}
-  .broker-name{{font-size:.92rem}}
-  .broker-firm{{font-size:.78rem}}
+  .firm-logo{{height:26px;margin-left:0;margin-bottom:4px}}
+  .broker-name{{font-size:.9rem}}
   .broker-email{{font-size:.78rem;margin-top:2px}}
   .bachelor-art{{object-position:62% bottom;opacity:.52}}
   main{{margin:14px auto;gap:12px}}
@@ -313,8 +313,8 @@ footer{{max-width:1120px;margin:10px auto 32px;padding:0 16px;font-size:.78rem;c
       <div class="updated">Last updated {html.escape(pacific_now())}</div>
     </div>
     <div class="broker-block">
+      <img class="firm-logo" src="knightsbridge-logo.png" alt="Knightsbridge International Real Estate">
       <div class="broker-name">Scott Powers, Principal Broker</div>
-      <div class="broker-firm">Knightsbridge International Realty LLC</div>
       <a class="broker-email" href="mailto:Powerbend@gmail.com">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
         Powerbend@gmail.com
