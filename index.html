@@ -13,8 +13,8 @@ html.dark{--bg:#111815;--card:#19231E;--text:#EDF2EF;--muted:#9CA8A2;--border:#2
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;transition:background .2s,color .2s}
 header{position:relative;background:#1C342A;color:#FFF;border-bottom:4px solid var(--ochre);overflow:hidden}
-.header-inner{max-width:1120px;margin:0 auto;padding:24px 20px 26px;position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-.theme-btn{position:absolute;top:14px;right:20px;z-index:3;background:rgba(17,24,21,.55);color:#EDF2EF;border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:4px 11px;font-size:.75rem;font-weight:600;cursor:pointer;backdrop-filter:blur(4px);display:inline-flex;align-items:center;gap:5px}
+.header-inner{max-width:1120px;margin:0 auto;padding:26px 20px 26px;position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.theme-btn{position:absolute;top:28px;right:20px;z-index:3;background:rgba(17,24,21,.55);color:#EDF2EF;border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:5px 12px;font-size:.78rem;font-weight:600;cursor:pointer;backdrop-filter:blur(4px);display:inline-flex;align-items:center;gap:5px}
 .theme-btn:hover{background:rgba(17,24,21,.8)}
 h1{font-size:clamp(1.55rem,3.2vw,2.15rem);letter-spacing:.04em;font-weight:800;line-height:1.15;color:#F0B289;text-shadow:0 1px 5px rgba(0,0,0,.55)}
 .updated{font-size:.85rem;color:#CBD5CF;margin-top:4px;text-shadow:0 1px 3px rgba(0,0,0,.45)}
@@ -51,7 +51,7 @@ footer{max-width:1120px;margin:10px auto 32px;padding:0 16px;font-size:.78rem;co
   .takeaways{grid-column:1/-1}
   .zip-grid{grid-template-columns:1fr;gap:12px}
   .header-inner{padding:34px 16px 36px;gap:8px}
-  .theme-btn{top:10px;right:14px}
+  .theme-btn{top:10px;right:14px;padding:4px 11px;font-size:.75rem}
   h1{font-size:1.35rem;letter-spacing:.03em}
   .updated{font-size:.76rem;margin-top:2px}
   .broker-block{line-height:1.28}
@@ -69,11 +69,11 @@ if(localStorage.getItem("bendPulseTheme")==="dark")document.documentElement.clas
 </head>
 <body>
 <header>
-  <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle night mode">🌙 Night</button>
   <div class="header-inner">
+    <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle night mode">🌙 Night</button>
     <div>
       <h1>BEND MARKET PULSE</h1>
-      <div class="updated">Last updated Dec 27, 2026 11:21 AM PST</div>
+      <div class="updated">Last updated Dec 27, 2026 11:25 AM PST</div>
     </div>
     <div class="broker-block">
       <div class="broker-name">Scott Powers, Principal Broker</div>
