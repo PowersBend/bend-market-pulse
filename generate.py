@@ -288,7 +288,21 @@ main{{max-width:1120px;margin:20px auto;padding:0 16px;display:grid;gap:16px}}
 .badge{{font-size:.75rem;font-weight:600;padding:2px 6px;border-radius:4px;background:#F4F2ED;white-space:nowrap}}
 .up{{color:var(--up)}}.down{{color:var(--down)}}.flat{{color:var(--muted)}}
 footer{{max-width:1120px;margin:10px auto 32px;padding:0 16px;font-size:.78rem;color:#7A827E}}
-@media(max-width:860px){{.top-grid{{grid-template-columns:1fr 1fr}}.takeaways{{grid-column:1/-1}}.zip-grid{{grid-template-columns:1fr}}.broker-block{{text-align:left}}.header-inner{{padding-bottom:84px}}}}
+@media(max-width:860px){{
+  .top-grid{{grid-template-columns:1fr 1fr;gap:12px}}
+  .takeaways{{grid-column:1/-1}}
+  .zip-grid{{grid-template-columns:1fr;gap:12px}}
+  .header-inner{{padding:18px 16px 46px;gap:10px}}
+  h1{{font-size:1.25rem;letter-spacing:.02em}}
+  .updated{{font-size:.78rem;margin-top:3px}}
+  .broker-block{{text-align:left;line-height:1.3}}
+  .broker-name{{font-size:1.08rem}}
+  .broker-firm{{font-size:.88rem}}
+  .broker-email{{font-size:.88rem;margin-top:3px}}
+  .bachelor-art{{object-position:62% bottom;opacity:.52}}
+  main{{margin:14px auto;gap:12px}}
+  .card{{padding:14px}}
+}}
 </style>
 </head>
 <body>
@@ -302,7 +316,7 @@ footer{{max-width:1120px;margin:10px auto 32px;padding:0 16px;font-size:.78rem;c
       <div class="broker-name">Scott Powers, Principal Broker</div>
       <div class="broker-firm">Knightsbridge International Realty LLC</div>
       <a class="broker-email" href="mailto:Powerbend@gmail.com">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
         Powerbend@gmail.com
       </a>
     </div>
