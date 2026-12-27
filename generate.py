@@ -301,7 +301,7 @@ footer{{max-width:1120px;margin:10px auto 32px;padding:0 16px;font-size:.78rem;c
   .broker-name{{font-size:.92rem}}
   .broker-firm{{font-size:.78rem}}
   .broker-email{{font-size:.78rem;margin-top:2px}}
-  .bachelor-art{{height:92%;width:auto;right:-8px;bottom:0;opacity:.62}}
+  .bachelor-art{{height:86%;width:auto;right:-78px;bottom:0;opacity:.62}}
   main{{margin:14px auto;gap:12px}}
   .card{{padding:14px}}
 }}
