@@ -240,8 +240,6 @@ def render(r30, r15, ref_date, data):
                   f'{ZIP_LABELS[z]}</div>{rows}</div>')
 
     items = "".join(f"<li>{t}</li>" for t in takeaways(data))
-    start_90 = ref_date - timedelta(days=90)
-    period = f"{start_90:%b %d, %Y} – {ref_date:%b %d, %Y}"
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -253,13 +251,17 @@ def render(r30, r15, ref_date, data):
 <meta name="theme-color" content="#1E3A2F">
 <title>Bend Market Pulse | Scott Powers</title>
 <style>
-:root{{--bg:#F9F8F5;--card:#FFFFFF;--pine:#1E3A2F;--sage:#4B6F5E;--ochre:#C87A4B;--text:#1C2420;--muted:#5C6661;--border:#E5E2DC;--up:#1E7E48;--down:#B83A3A}}
+:root{{--bg:#F9F8F5;--card:#FFFFFF;--pine:#1E3A2F;--sage:#4B6F5E;--ochre:#C87A4B;--text:#1C2420;--muted:#5C6661;--border:#E5E2DC;--row-border:#F0EDE6;--badge-bg:#F4F2ED;--footer:#7A827E;--up:#1E7E48;--down:#B83A3A}}
+html.dark{{--bg:#111815;--card:#19231E;--text:#EDF2EF;--muted:#9CA8A2;--border:#2A3831;--row-border:#24312B;--badge-bg:#223029;--footer:#8A9690;--up:#45C47E;--down:#F07171}}
 *{{box-sizing:border-box;margin:0;padding:0}}
-body{{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45}}
+body{{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;transition:background .2s,color .2s}}
 header{{position:relative;background:#1C342A;color:#FFF;border-bottom:4px solid var(--ochre);overflow:hidden}}
 .header-inner{{max-width:1120px;margin:0 auto;padding:24px 20px 48px;position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px}}
 h1{{font-size:clamp(1.5rem,3.2vw,2.1rem);letter-spacing:.04em;font-weight:800;line-height:1.15;color:#F0B289;text-shadow:0 1px 5px rgba(0,0,0,.55)}}
 .updated{{font-size:.85rem;color:#CBD5CF;margin-top:5px;text-shadow:0 1px 3px rgba(0,0,0,.45)}}
+.header-right{{display:flex;flex-direction:column;align-items:flex-end;gap:10px}}
+.theme-btn{{background:rgba(17,24,21,.55);color:#EDF2EF;border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:5px 12px;font-size:.78rem;font-weight:600;cursor:pointer;backdrop-filter:blur(4px);display:inline-flex;align-items:center;gap:5px}}
+.theme-btn:hover{{background:rgba(17,24,21,.8)}}
 .broker-block{{text-align:right;line-height:1.35;text-shadow:0 1px 4px rgba(0,0,0,.55)}}
 .broker-name{{font-size:clamp(.95rem,1.9vw,1.2rem);font-weight:700;color:#FFF;letter-spacing:.01em}}
 .broker-firm{{font-size:clamp(.82rem,1.3vw,.92rem);color:#E5ECE8;font-weight:500;margin-top:2px}}
@@ -267,7 +269,7 @@ h1{{font-size:clamp(1.5rem,3.2vw,2.1rem);letter-spacing:.04em;font-weight:800;li
 .bachelor-art{{position:absolute;right:0;bottom:0;width:min(880px,100%);height:100%;object-fit:cover;object-position:right bottom;opacity:.48;pointer-events:none;z-index:1}}
 main{{max-width:1120px;margin:20px auto;padding:0 16px;display:grid;gap:16px}}
 .top-grid{{display:grid;grid-template-columns:1fr 1fr 2fr;gap:16px}}
-.card{{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;box-shadow:0 2px 6px rgba(0,0,0,.03)}}
+.card{{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;box-shadow:0 2px 6px rgba(0,0,0,.04);transition:background .2s,border-color .2s}}
 .rate-title{{font-size:.85rem;font-weight:600;color:var(--muted)}}
 .rate-val{{font-size:1.95rem;font-weight:800;margin:4px 0}}
 .rate-sub{{font-size:.8rem;color:var(--muted)}}
@@ -280,14 +282,14 @@ main{{max-width:1120px;margin:20px auto;padding:0 16px;display:grid;gap:16px}}
 .theme-pine{{background:var(--pine)}}
 .theme-ochre{{background:var(--ochre)}}
 .theme-sage{{background:var(--sage)}}
-.metric-row{{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid #F0EDE6;font-size:.9rem}}
+.metric-row{{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--row-border);font-size:.9rem}}
 .metric-row:last-child{{border-bottom:none}}
 .metric-label{{color:var(--muted)}}
 .metric-right{{text-align:right;display:flex;gap:8px;align-items:baseline}}
 .metric-val{{font-weight:700}}
-.badge{{font-size:.75rem;font-weight:600;padding:2px 6px;border-radius:4px;background:#F4F2ED;white-space:nowrap}}
+.badge{{font-size:.75rem;font-weight:600;padding:2px 6px;border-radius:4px;background:var(--badge-bg);white-space:nowrap}}
 .up{{color:var(--up)}}.down{{color:var(--down)}}.flat{{color:var(--muted)}}
-footer{{max-width:1120px;margin:10px auto 32px;padding:0 16px;font-size:.78rem;color:#7A827E}}
+footer{{max-width:1120px;margin:10px auto 32px;padding:0 16px;font-size:.78rem;color:var(--footer);line-height:1.5}}
 @media(max-width:860px){{
   .top-grid{{grid-template-columns:1fr 1fr;gap:12px}}
   .takeaways{{grid-column:1/-1}}
@@ -295,6 +297,7 @@ footer{{max-width:1120px;margin:10px auto 32px;padding:0 16px;font-size:.78rem;c
   .header-inner{{padding:16px 16px 38px;gap:8px}}
   h1{{font-size:1.35rem;letter-spacing:.03em}}
   .updated{{font-size:.76rem;margin-top:2px}}
+  .header-right{{width:100%;flex-direction:row-reverse;justify-content:space-between;align-items:flex-end;margin-top:2px}}
   .broker-block{{text-align:left;line-height:1.28}}
   .broker-name{{font-size:.92rem}}
   .broker-firm{{font-size:.78rem}}
@@ -304,6 +307,9 @@ footer{{max-width:1120px;margin:10px auto 32px;padding:0 16px;font-size:.78rem;c
   .card{{padding:14px}}
 }}
 </style>
+<script>
+if(localStorage.getItem("bendPulseTheme")==="dark")document.documentElement.classList.add("dark");
+</script>
 </head>
 <body>
 <header>
@@ -312,13 +318,16 @@ footer{{max-width:1120px;margin:10px auto 32px;padding:0 16px;font-size:.78rem;c
       <h1>BEND MARKET PULSE</h1>
       <div class="updated">Last updated {html.escape(pacific_now())}</div>
     </div>
-    <div class="broker-block">
-      <div class="broker-name">Scott Powers, Principal Broker</div>
-      <div class="broker-firm">Knightsbridge International Realty LLC</div>
-      <a class="broker-email" href="mailto:Powerbend@gmail.com">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-        Powerbend@gmail.com
-      </a>
+    <div class="header-right">
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle night mode">🌙 Night</button>
+      <div class="broker-block">
+        <div class="broker-name">Scott Powers, Principal Broker</div>
+        <div class="broker-firm">Knightsbridge Int'l Real Estate</div>
+        <a class="broker-email" href="mailto:PowersBend@Gmail.com">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          PowersBend@Gmail.com
+        </a>
+      </div>
     </div>
   </div>
   <img class="bachelor-art" src="Bend logo.jpg" alt="">
@@ -332,8 +341,23 @@ footer{{max-width:1120px;margin:10px auto 32px;padding:0 16px;font-size:.78rem;c
   <section class="zip-grid">{cards}</section>
 </main>
 <footer>
-  Statistical data compiled from MLS of Central Oregon (MLSCO) for residential listings ({period}). Deemed reliable but not guaranteed. Rates as of {r30["date"]} via FRED / Freddie Mac.
+  Data provided by Oregon Data Share (ODS) / Cascades East MLS for residential listings (rolling 90-day aggregate through most recent MLS close). Deemed reliable but not guaranteed. Rates as of {r30["date"]} via FRED / Freddie Mac.
 </footer>
+<script>
+(function(){{
+  var btn=document.getElementById("themeToggle");
+  function sync(){{
+    var isDark=document.documentElement.classList.contains("dark");
+    btn.textContent=isDark?"☀️ Day":"🌙 Night";
+  }}
+  sync();
+  btn.addEventListener("click",function(){{
+    document.documentElement.classList.toggle("dark");
+    localStorage.setItem("bendPulseTheme",document.documentElement.classList.contains("dark")?"dark":"light");
+    sync();
+  }});
+}})();
+</script>
 </body>
 </html>
 """
